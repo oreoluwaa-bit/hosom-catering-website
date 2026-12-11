@@ -68,7 +68,7 @@ function App() {
               trigger,
               start: 'top 78%',
               end,
-              scrub: 0.45,
+              scrub: 0.15,
               invalidateOnRefresh: true
             }
           });
