@@ -47,3 +47,7 @@ footer .brand{color:#f4eadb}
   .hero{background:radial-gradient(ellipse at 50% 72%,#4b260f55 0,transparent 52%),#100906}
   .nav-cta{color:#e4b45f}
 }
+
+/* BURGER VIDEO: preserve the full portrait frame instead of cropping it. */
+.burger-video-stage{height:auto;aspect-ratio:9/16;}
+.burger-video-stage .food-video{width:100%;height:100%;max-width:100%;object-fit:contain;}
