@@ -39,17 +39,88 @@ function SmoothieAnimation() {
 function App() {
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
+    // Keep the page still for visitors who request reduced motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const ctx = gsap.context(() => {
-      gsap.from('.hero-copy > *', { y: 28, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out' });
-      gsap.to('.bun-top', { y: 86, scrollTrigger: { trigger: '#continental', start: 'top 75%', end: 'bottom 45%', scrub: 1 } });
-      gsap.to('.lettuce', { y: 62, rotation: 5, scrollTrigger: { trigger: '#continental', start: 'top 75%', end: 'bottom 45%', scrub: 1 } });
-      gsap.to('.tomato', { y: 38, rotation: -4, scrollTrigger: { trigger: '#continental', start: 'top 75%', end: 'bottom 45%', scrub: 1 } });
-      gsap.to('.cheese', { y: 17, rotation: 3, scrollTrigger: { trigger: '#continental', start: 'top 75%', end: 'bottom 45%', scrub: 1 } });
-      gsap.to('.fruit-one', { x: -72, y: -42, rotation: -30, scrollTrigger: { trigger: '#sweet', start: 'top 80%', end: 'bottom 30%', scrub: 1 } });
-      gsap.to('.fruit-two', { x: 78, y: -55, scale: 1.2, scrollTrigger: { trigger: '#sweet', start: 'top 80%', end: 'bottom 30%', scrub: 1 } });
-      gsap.to('.fruit-three', { x: 58, y: 48, rotation: 35, scrollTrigger: { trigger: '#sweet', start: 'top 80%', end: 'bottom 30%', scrub: 1 } });
-      gsap.from('.dish-card', { y: 45, opacity: 0, stagger: .15, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: '.signature', start: 'top 75%' } });
+      gsap.from('.hero-copy > *', {
+        y: 28,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+
+      // Scroll down: separated burger ingredients assemble into one stack.
+      // Scroll up: scrub reverses the same movement naturally.
+      const burgerTrigger = {
+        trigger: '#continental',
+        start: 'top 78%',
+        end: 'bottom 38%',
+        scrub: 1
+      };
+
+      gsap.fromTo('.bun-top',
+        { y: -112, rotation: -5 },
+        { y: 0, rotation: 0, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+      gsap.fromTo('.lettuce',
+        { y: -58, rotation: -7 },
+        { y: 0, rotation: 0, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+      gsap.fromTo('.tomato',
+        { y: -34, scaleX: 0.9 },
+        { y: 0, scaleX: 1, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+      gsap.fromTo('.cheese',
+        { y: -18, rotation: -4 },
+        { y: 0, rotation: 0, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+      gsap.fromTo('.patty',
+        { y: 28, scaleX: 0.94 },
+        { y: 0, scaleX: 1, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+      gsap.fromTo('.bun-bottom',
+        { y: 48 },
+        { y: 0, ease: 'none', scrollTrigger: burgerTrigger }
+      );
+
+      // Scroll down: fruit moves towards the glass and the smoothie fills.
+      // Scroll up: all elements return to their separated starting positions.
+      const smoothieTrigger = {
+        trigger: '#sweet',
+        start: 'top 78%',
+        end: 'bottom 35%',
+        scrub: 1
+      };
+
+      gsap.fromTo('.fruit-one',
+        { x: 76, y: 34, rotation: -24, scale: 0.72 },
+        { x: 0, y: 0, rotation: 0, scale: 1, ease: 'none', scrollTrigger: smoothieTrigger }
+      );
+      gsap.fromTo('.fruit-two',
+        { x: -82, y: 62, scale: 0.72 },
+        { x: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: smoothieTrigger }
+      );
+      gsap.fromTo('.fruit-three',
+        { x: -62, y: -54, rotation: 28, scale: 0.72 },
+        { x: 0, y: 0, rotation: 0, scale: 1, ease: 'none', scrollTrigger: smoothieTrigger }
+      );
+      gsap.fromTo('.smoothie-liquid',
+        { scaleY: 0.12 },
+        { scaleY: 1, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: smoothieTrigger }
+      );
+
+      gsap.from('.dish-card', {
+        y: 45,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.signature', start: 'top 75%' }
+      });
     }, root);
+
     return () => ctx.revert();
   }, []);
 
