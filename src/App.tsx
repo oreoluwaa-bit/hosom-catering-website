@@ -66,7 +66,7 @@ function App() {
     <main id="top">
       <section className="hero">
         <div className="hero-copy"><p className="eyebrow">HOME OF HOSPITALITY</p><h1>Unforgettable events start on the plate. 🍽️✨</h1><p className="hero-intro">Weddings, birthdays, corporate luncheons, or intimate hangouts—we bring rich flavors, generous portions, and seamless service to every occasion. Let us handle the kitchen while you enjoy the moment.</p><div className="hero-actions"><a className="button button-dark" href={WA} target="_blank" rel="noreferrer">Make an enquiry <span>↗</span></a><a className="text-link" href="#experience">Explore Hosom <span>↓</span></a></div></div>
-        <div className="hero-visual"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1500&q=90" alt="Beautifully arranged catering table with a selection of food"/><div className="image-caption"><span>THE ART OF HOSTING</span><b>Every detail, thoughtfully served.</b></div><div className="seal">H<br/><small>HOSOM</small></div></div>
+
       </section>
       <section className="intro-strip" id="experience"><span>THE HOSOM EXPERIENCE</span><p>From the first bite to the final toast, <i>we make every moment matter.</i></p><span>SCROLL TO EXPLORE ↓</span></section>
       <section className="food-section continental" id="continental"><div className="food-copy"><p className="eyebrow">{food[0].tag}</p><h2>{food[0].title}</h2><p>{food[0].text}</p><a className="text-link" href={WA} target="_blank" rel="noreferrer">Ask about our menu ↗</a></div><BurgerAnimation videoRef={burgerVideo}/></section>
