@@ -17,7 +17,7 @@ function Brand() {
 
 function BurgerAnimation({ videoRef }: { videoRef: { current: HTMLVideoElement | null } }) {
   return <div className="video-stage burger-video-stage">
-    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796996533399_720x1280.mp4" muted playsInline preload="auto" aria-label="Burger ingredients separating and coming together" />
+    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796996533399_720x1280.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Burger ingredients separating and coming together" />
     <span className="stage-note">MADE TO BE REMEMBERED</span>
   </div>;
 }
@@ -37,7 +37,6 @@ function App() {
     // Keep the page still for visitors who request reduced motion.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const videoCleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       gsap.from('.hero-copy > *', {
         y: 28,
@@ -46,49 +45,6 @@ function App() {
         stagger: 0.12,
         ease: 'power3.out'
       });
-
-      // Tie video time to a real GSAP tween. ScrollTrigger's scrub smoothing
-      // applies to an animation, not to a standalone ScrollTrigger.create().
-      // This lets GSAP ease the requested video time as the visitor scrolls.
-      const connectVideoToScroll = (
-        video: HTMLVideoElement | null,
-        trigger: string,
-        end: string
-      ) => {
-        if (!video) return;
-        video.pause();
-
-        let tween: gsap.core.Tween | undefined;
-        const setupScrub = () => {
-          if (!Number.isFinite(video.duration) || video.duration <= 0 || tween) return;
-          tween = gsap.to(video, {
-            currentTime: video.duration,
-            ease: 'none',
-            scrollTrigger: {
-              trigger,
-              start: 'top 78%',
-              end,
-              scrub: 0.15,
-              invalidateOnRefresh: true
-            }
-          });
-        };
-
-        video.addEventListener('loadedmetadata', setupScrub);
-        if (video.readyState >= 1) setupScrub();
-
-        return () => {
-          video.removeEventListener('loadedmetadata', setupScrub);
-          tween?.scrollTrigger?.kill();
-          tween?.kill();
-        };
-      };
-
-      const cleanupBurger = connectVideoToScroll(burgerVideo.current, '#continental', 'bottom 38%');
-      const cleanupSmoothie = connectVideoToScroll(smoothieVideo.current, '#sweet', 'bottom 35%');
-      if (cleanupBurger) videoCleanups.push(cleanupBurger);
-      if (cleanupSmoothie) videoCleanups.push(cleanupSmoothie);
-
 
       gsap.from('.dish-card', {
         y: 45,
@@ -101,7 +57,6 @@ function App() {
     }, root);
 
     return () => {
-      videoCleanups.forEach((cleanup) => cleanup());
       ctx.revert();
     };
   }, []);
