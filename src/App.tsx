@@ -46,9 +46,9 @@ function App() {
         ease: 'power3.out'
       });
 
-      // Scrub the actual supplied MP4 files with page scroll.
-      // Mapping scroll progress to currentTime makes playback reverse naturally
-      // when visitors scroll back up.
+      // Tie video time to a real GSAP tween. ScrollTrigger's scrub smoothing
+      // applies to an animation, not to a standalone ScrollTrigger.create().
+      // This lets GSAP ease the requested video time as the visitor scrolls.
       const connectVideoToScroll = (
         video: HTMLVideoElement | null,
         trigger: string,
@@ -56,23 +56,36 @@ function App() {
       ) => {
         if (!video) return;
         video.pause();
-        ScrollTrigger.create({
-          trigger,
-          start: 'top 78%',
-          end,
-          scrub: 1,
-          onUpdate: (self) => {
-            if (video.readyState < 2 || !Number.isFinite(video.duration)) return;
-            const targetTime = self.progress * video.duration;
-            if (Math.abs(video.currentTime - targetTime) > 0.035) {
-              video.currentTime = targetTime;
+
+        let tween: gsap.core.Tween | undefined;
+        const setupScrub = () => {
+          if (!Number.isFinite(video.duration) || video.duration <= 0 || tween) return;
+          tween = gsap.to(video, {
+            currentTime: video.duration,
+            ease: 'none',
+            scrollTrigger: {
+              trigger,
+              start: 'top 78%',
+              end,
+              scrub: 0.45,
+              invalidateOnRefresh: true
             }
-          }
-        });
+          });
+        };
+
+        video.addEventListener('loadedmetadata', setupScrub);
+        if (video.readyState >= 1) setupScrub();
+
+        return () => {
+          video.removeEventListener('loadedmetadata', setupScrub);
+          tween?.scrollTrigger?.kill();
+          tween?.kill();
+        };
       };
 
-      connectVideoToScroll(burgerVideo.current, '#continental', 'bottom 38%');
-      connectVideoToScroll(smoothieVideo.current, '#sweet', 'bottom 35%');
+      const cleanupBurger = connectVideoToScroll(burgerVideo.current, '#continental', 'bottom 38%');
+      const cleanupSmoothie = connectVideoToScroll(smoothieVideo.current, '#sweet', 'bottom 35%');
+
 
       gsap.from('.dish-card', {
         y: 45,
