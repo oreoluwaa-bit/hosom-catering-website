@@ -37,6 +37,7 @@ function App() {
     // Keep the page still for visitors who request reduced motion.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const videoCleanups: Array<() => void> = [];
     const ctx = gsap.context(() => {
       gsap.from('.hero-copy > *', {
         y: 28,
@@ -85,6 +86,8 @@ function App() {
 
       const cleanupBurger = connectVideoToScroll(burgerVideo.current, '#continental', 'bottom 38%');
       const cleanupSmoothie = connectVideoToScroll(smoothieVideo.current, '#sweet', 'bottom 35%');
+      if (cleanupBurger) videoCleanups.push(cleanupBurger);
+      if (cleanupSmoothie) videoCleanups.push(cleanupSmoothie);
 
 
       gsap.from('.dish-card', {
@@ -97,7 +100,10 @@ function App() {
       });
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      videoCleanups.forEach((cleanup) => cleanup());
+      ctx.revert();
+    };
   }, []);
 
   return <div ref={root}>
