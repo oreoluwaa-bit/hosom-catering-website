@@ -15,7 +15,7 @@ function Brand() {
   return <a className="brand" href="#top" aria-label="Hosom home"><span className="brand-mark">✦<i>H</i></span><span><b>HOSOM</b><small>CATERING & EVENTS</small></span></a>;
 }
 
-function BurgerAnimation({ videoRef }: { videoRef: React.RefObject<HTMLVideoElement | null> }) {
+function BurgerAnimation({ videoRef }: { videoRef: { current: HTMLVideoElement | null } }) {
   return <div className="video-stage burger-video-stage">
     <video ref={videoRef} className="food-video" src="/videos/pinterest__1796996533399_720x1280.mp4" muted playsInline preload="auto" aria-label="Burger ingredients separating and coming together" />
     <span className="stage-note">MADE TO BE REMEMBERED</span>
