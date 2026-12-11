@@ -24,7 +24,7 @@ function BurgerAnimation({ videoRef }: { videoRef: { current: HTMLVideoElement |
 
 function SmoothieAnimation({ videoRef }: { videoRef: React.RefObject<HTMLVideoElement | null> }) {
   return <div className="video-stage smoothie-video-stage">
-    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796997064867_SD.mp4" muted playsInline preload="auto" aria-label="Fresh strawberry smoothie video" />
+    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796997064867_SD.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Fresh strawberry smoothie video" />
     <span className="stage-note">FRESHNESS IN EVERY SIP</span>
   </div>;
 }
