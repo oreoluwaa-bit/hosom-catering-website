@@ -13,7 +13,7 @@ const services = [
 
 function Brand({ light = false }: { light?: boolean }) {
   return <a className={`brand ${light ? 'brand-light' : ''}`} href="#home" aria-label="HOSOM Group home">
-    <img src="/hosom-logo.svg" alt="" />
+    <img src="/hosom-official-logo.webp" alt="" />
     <span><b>HOSOM GROUP</b><small>REDEFINING EXCELLENCE</small></span>
   </a>;
 }
