@@ -1,0 +1,1 @@
+Add the optimized client-provided construction video here with the exact filename `hosom-construction.mp4`. The homepage hero references `/videos/hosom-construction.mp4`. Keep the portrait 9:16 aspect ratio; the video should be muted, looped, and play inline.
