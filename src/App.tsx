@@ -1,81 +1,122 @@
-import { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useRef, useState } from 'react';
 import './styles.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const WA = 'https://wa.me/2348169448336?text=Hello%20Hosom%2C%20I%27d%20like%20to%20make%20an%20enquiry.';
-const food = [
-  { title: 'Continental favourites', text: 'From beautifully crafted bites to satisfying classics, every plate is prepared to make the occasion feel special.', tag: '01 / CONTINENTAL', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=85' },
-  { title: 'A little sweetness. A lot of joy.', text: 'Desserts and refreshing blends that bring colour, flavour and a lovely finishing touch to every gathering.', tag: '02 / DESSERTS & DRINKS', image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=1400&q=85' }
+const WHATSAPP = 'https://wa.me/2348169448336?text=Hello%20HOSOM%20GROUP%2C%20I%27d%20like%20to%20make%20an%20enquiry.';
+const services = [
+  { no: '01', title: 'Construction', detail: 'Construction services and project-related solutions.' },
+  { no: '02', title: 'ICT equipment', detail: 'Technology equipment and ICT supply solutions.' },
+  { no: '03', title: 'Stationery & consumables', detail: 'Workplace essentials and recurring business supplies.' },
+  { no: '04', title: 'Medical equipment & supplies', detail: 'Equipment and supplies for healthcare environments.' },
+  { no: '05', title: 'Furniture & office equipment', detail: 'Furniture and equipment for productive workspaces.' },
+  { no: '06', title: 'General procurement', detail: 'Procurement support across a range of business needs.' }
 ];
 
-function Brand() {
-  return <a className="brand" href="#top" aria-label="Hosom home"><span className="brand-mark">✦<i>H</i></span><span><b>HOSOM</b><small>CATERING & EVENTS</small></span></a>;
-}
-
-function BurgerAnimation({ videoRef }: { videoRef: { current: HTMLVideoElement | null } }) {
-  return <div className="video-stage burger-video-stage">
-    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796996533399_720x1280.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Burger ingredients separating and coming together" />
-    <span className="stage-note">MADE TO BE REMEMBERED</span>
-  </div>;
-}
-
-function SmoothieAnimation({ videoRef }: { videoRef: React.RefObject<HTMLVideoElement | null> }) {
-  return <div className="video-stage smoothie-video-stage">
-    <video ref={videoRef} className="food-video" src="/videos/pinterest__1796997064867_SD.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Fresh strawberry smoothie video" />
-    <span className="stage-note">FRESHNESS IN EVERY SIP</span>
-  </div>;
+function Brand({ light = false }: { light?: boolean }) {
+  return <a className={`brand ${light ? 'brand-light' : ''}`} href="#home" aria-label="HOSOM Group home">
+    <img src="/hosom-logo.svg" alt="" />
+    <span><b>HOSOM GROUP</b><small>REDEFINING EXCELLENCE</small></span>
+  </a>;
 }
 
 function App() {
-  const root = useRef<HTMLDivElement>(null);
-  const burgerVideo = useRef<HTMLVideoElement>(null);
-  const smoothieVideo = useRef<HTMLVideoElement>(null);
-  useLayoutEffect(() => {
-    // Keep the page still for visitors who request reduced motion.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-copy > *', {
-        y: 28,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out'
-      });
-
-      gsap.from('.dish-card', {
-        y: 45,
-        opacity: 0,
-        stagger: 0.15,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: '.signature', start: 'top 75%' }
-      });
-    }, root);
-
-    return () => {
-      ctx.revert();
-    };
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const play = () => video.play().catch(() => setVideoReady(false));
+    play();
+    const onReady = () => setVideoReady(true);
+    video.addEventListener('canplay', onReady);
+    return () => video.removeEventListener('canplay', onReady);
   }, []);
 
-  return <div ref={root}>
-    <header className="nav"><Brand/><nav><a href="#experience">Our experience</a><a href="#events">Event management</a><a href="#contact">Contact</a></nav><a className="nav-cta" href={WA} target="_blank" rel="noreferrer">Plan with us <span>↗</span></a></header>
-    <main id="top">
-      <section className="hero">
-        <div className="hero-copy"><p className="eyebrow">HOME OF HOSPITALITY</p><h1>Unforgettable events start on the plate. 🍽️✨</h1><p className="hero-intro">Weddings, birthdays, corporate luncheons, or intimate hangouts—we bring rich flavors, generous portions, and seamless service to every occasion. Let us handle the kitchen while you enjoy the moment.</p><div className="hero-actions"><a className="button button-dark" href={WA} target="_blank" rel="noreferrer">Make an enquiry <span>↗</span></a><a className="text-link" href="#experience">Explore Hosom <span>↓</span></a></div></div>
+  const closeMenu = () => setMenuOpen(false);
 
+  return <div className="site-shell">
+    <header className="site-header">
+      <Brand />
+      <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)}><span></span><span></span></button>
+      <nav className={menuOpen ? 'main-nav nav-open' : 'main-nav'}>
+        <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#about" onClick={closeMenu}>About</a>
+        <a href="#businesses" onClick={closeMenu}>Our businesses</a>
+        <a href="#services" onClick={closeMenu}>Services</a>
+        <a href="#contact" onClick={closeMenu}>Contact</a>
+        <a className="nav-quote" href={WHATSAPP} target="_blank" rel="noreferrer" onClick={closeMenu}>Request a quote <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <p className="eyebrow"><span></span> A DIVERSIFIED NIGERIAN BUSINESS GROUP</p>
+          <h1>Redefining excellence. <em>Delivering solutions.</em></h1>
+          <p className="hero-intro">From construction and procurement to technology, essential supplies and hospitality, HOSOM brings people, expertise and practical solutions together.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#businesses">Explore our businesses <span>↗</span></a>
+            <a className="button button-outline" href={WHATSAPP} target="_blank" rel="noreferrer">Talk to our team</a>
+          </div>
+          <div className="hero-proof"><span>01 <b>GLOBAL PRIME LTD</b></span><i></i><span>02 <b>CATERING SERVICES</b></span></div>
+        </div>
+        <div className={`hero-film ${videoReady ? 'video-ready' : ''}`}>
+          <div className="film-topline"><span>HOSOM GROUP / PROJECTS</span><span>01 — 02</span></div>
+          <video ref={videoRef} className="hero-video" src="/videos/hosom-construction.mp4" poster="/images/construction-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Construction project footage" />
+          <div className="film-overlay"></div>
+          <div className="film-caption"><span>BUILDING WITH PURPOSE</span><b>Ideas into reality.</b></div>
+          <div className="film-index">CONSTRUCTION · PROCUREMENT · HOSPITALITY</div>
+        </div>
       </section>
-      <section className="intro-strip" id="experience"><span>THE HOSOM EXPERIENCE</span><p>From the first bite to the final toast, <i>we make every moment matter.</i></p><span>SCROLL TO EXPLORE ↓</span></section>
-      <section className="food-section continental" id="continental"><div className="food-copy"><p className="eyebrow">{food[0].tag}</p><h2>{food[0].title}</h2><p>{food[0].text}</p><a className="text-link" href={WA} target="_blank" rel="noreferrer">Ask about our menu ↗</a></div><BurgerAnimation videoRef={burgerVideo}/></section>
-      <section className="food-section sweet" id="sweet"><div className="food-copy"><p className="eyebrow">{food[1].tag}</p><h2>{food[1].title}</h2><p>{food[1].text}</p><a className="text-link" href={WA} target="_blank" rel="noreferrer">Explore desserts & drinks ↗</a></div><SmoothieAnimation videoRef={smoothieVideo}/></section>
-      <section className="signature"><div className="section-heading"><div><p className="eyebrow">03 / THE HOSOM TABLE</p><h2>Made for sharing.<br/><em>Made with care.</em></h2></div><p>A taste of what we do. Our signature food gallery will feature Hosom's own dishes and event photographs.</p></div><div className="dish-grid"><article className="dish-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared colourful salad"/><span>FRESH & VIBRANT</span></article><article className="dish-card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="A carefully plated meal"/><span>THOUGHTFULLY PREPARED</span></article><article className="dish-card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="Grilled food served for sharing"/><span>GATHER AROUND</span></article></div><p className="photo-note">These are temporary visual references. Hosom's real food photographs will replace them.</p></section>
-      <section className="events" id="events"><div className="events-image"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1500&q=90" alt="Elegant event reception table setting"/></div><div className="events-copy"><p className="eyebrow">MORE THAN THE MENU</p><h2>We bring the<br/><em>whole occasion</em><br/>together.</h2><p>From intimate celebrations to grand occasions, Hosom helps shape the atmosphere, coordinate the details and make hosting feel effortless.</p><ul><li>Weddings & celebrations</li><li>Private parties & gatherings</li><li>Corporate events</li><li>Event coordination & catering</li></ul><a className="button button-light" href={WA} target="_blank" rel="noreferrer">Let's plan your event ↗</a></div></section>
-      <section className="contact" id="contact"><p className="eyebrow">LET'S MAKE IT MEMORABLE</p><h2>Your occasion<br/>deserves <em>Hosom.</em></h2><a className="button button-dark" href={WA} target="_blank" rel="noreferrer">Chat with us on WhatsApp ↗</a><div className="contact-details"><div><small>CALL / WHATSAPP</small><a href="tel:+2348169448336">+234 816 944 8336</a></div><div><small>FIND US</small><span>Flat 94, 23 Road, Phase 1,<br/>Kado Estate, Abuja.</span></div></div></section>
+
+      <section className="trust-band"><p>ONE GROUP. <strong>DIFFERENT CAPABILITIES.</strong> A SHARED COMMITMENT TO EXCELLENCE.</p></section>
+
+      <section className="about-section section-pad" id="about">
+        <div className="section-kicker"><span>01 / WHO WE ARE</span><i></i><span>THE HOSOM STORY</span></div>
+        <div className="about-grid">
+          <h2>Many needs.<br/><em>One trusted group.</em></h2>
+          <div className="about-copy"><p>HOSOM GROUP is the umbrella brand for a family of businesses serving organisations, institutions and individuals across different sectors.</p><p>Through HOSOM Global Prime Ltd and HOSOM Catering Services, we bring together capabilities in construction, procurement, equipment supply, catering and event management.</p><a className="under-link" href="#businesses">Discover our businesses <span>↗</span></a></div>
+        </div>
+      </section>
+
+      <section className="business-section section-pad" id="businesses">
+        <div className="section-kicker"><span>02 / OUR BUSINESSES</span><i></i><span>CONNECTED BY ONE STANDARD</span></div>
+        <div className="business-heading"><h2>Distinct businesses.<br/><em>Shared ambition.</em></h2><p>Two focused businesses working under the HOSOM GROUP identity, each with its own area of expertise.</p></div>
+        <div className="business-cards">
+          <article className="business-card global-card">
+            <div className="business-image global-image"><span>HGP / 01</span><div className="image-shape"></div></div>
+            <div className="business-card-copy"><p className="eyebrow">PARENT COMPANY</p><h3>HOSOM Global<br/>Prime Ltd</h3><p>Construction, ICT equipment, medical supplies, office essentials and general procurement.</p><a href="#services" className="card-link">Explore our capabilities <span>↗</span></a></div>
+          </article>
+          <article className="business-card catering-card">
+            <div className="business-image catering-image"><span>HCS / 02</span><div className="image-shape"></div></div>
+            <div className="business-card-copy"><p className="eyebrow">SUBSIDIARY BUSINESS</p><h3>HOSOM Catering<br/>Services</h3><p>Catering, hospitality and event management for business and personal occasions.</p><a href="#catering" className="card-link">Explore catering <span>↗</span></a></div>
+          </article>
+        </div>
+        <p className="legal-note">HOSOM Global Prime Ltd (RC 2263265) is the parent company of HOSOM Catering Services.</p>
+      </section>
+
+      <section className="services-section section-pad" id="services">
+        <div className="section-kicker"><span>03 / WHAT WE DO</span><i></i><span>GLOBAL PRIME LTD</span></div>
+        <div className="services-heading"><h2>Solutions across<br/><em>essential sectors.</em></h2><p>HOSOM Global Prime Ltd supports a broad range of organisational and operational needs.</p></div>
+        <div className="service-list">{services.map(item => <article className="service-row" key={item.no}><span className="service-no">{item.no}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow">↗</span></article>)}</div>
+      </section>
+
+      <section className="catering-section" id="catering">
+        <div className="catering-visual"><div className="catering-photo"></div><span className="catering-stamp">HOSOM<br/>CATERING</span></div>
+        <div className="catering-copy"><p className="eyebrow">04 / HOSPITALITY & EVENTS</p><h2>Good food.<br/><em>Memorable moments.</em></h2><p>HOSOM Catering Services brings thoughtful food and hospitality to celebrations, corporate gatherings and special occasions.</p><ul><li>Event catering</li><li>Corporate catering</li><li>Weddings and celebrations</li><li>Event management</li></ul><a className="button button-primary" href={WHATSAPP} target="_blank" rel="noreferrer">Enquire about catering <span>↗</span></a></div>
+      </section>
+
+      <section className="cta-section" id="contact">
+        <div className="cta-orb"></div><p className="eyebrow">LET'S WORK TOGETHER</p><h2>Have a project<br/>or a requirement?</h2><p className="cta-text">Tell us what you need. Our team will be glad to hear from you and discuss the next steps.</p><a className="button button-white" href={WHATSAPP} target="_blank" rel="noreferrer">Start a conversation <span>↗</span></a>
+      </section>
     </main>
-    <footer><Brand/><span>Food · Events · Experiences</span><span>© {new Date().getFullYear()} Hosom Catering Services & Event Management</span></footer>
+
+    <footer className="site-footer">
+      <div className="footer-main"><Brand light/><p>Redefining Excellence.<br/>Delivering solutions across industries.</p><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp: +234 816 944 8336 ↗</a></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} HOSOM GROUP. All rights reserved.</span><span>HOSOM Global Prime Ltd · RC 2263265</span><a href="#home">Back to top ↑</a></div>
+    </footer>
   </div>;
 }
+
 export default App;
