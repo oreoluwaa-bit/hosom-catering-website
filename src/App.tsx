@@ -62,7 +62,7 @@ function App() {
         </div>
         <div className={`hero-film ${videoReady ? 'video-ready' : ''}`}>
           <div className="film-topline"><span>HOSOM GROUP / PROJECTS</span><span>01 — 02</span></div>
-          <video ref={videoRef} className="hero-video" src="/videos/hosom-construction.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Construction project footage" />
+          <video ref={videoRef} className="hero-video" src="/videos/pinterest__1797371738521_Ai%20timelapse%20of%20a%20modern%20high-rise%20construction%20SD.mp4" autoPlay muted loop playsInline preload="metadata" aria-label="Construction project footage" />
           <div className="film-overlay"></div>
           <div className="film-caption"><span>BUILDING WITH PURPOSE</span><b>Ideas into reality.</b></div>
           <div className="film-index">CONSTRUCTION · PROCUREMENT · HOSPITALITY</div>
