@@ -3,12 +3,12 @@ import './styles.css';
 
 const WHATSAPP = 'https://wa.me/2348169448336?text=Hello%20HOSOM%20GROUP%2C%20I%27d%20like%20to%20make%20an%20enquiry.';
 const services = [
-  { no: '01', title: 'Construction', detail: 'Construction services and project-related solutions.' },
-  { no: '02', title: 'ICT equipment', detail: 'Technology equipment and ICT supply solutions.' },
-  { no: '03', title: 'Stationery & consumables', detail: 'Workplace essentials and recurring business supplies.' },
-  { no: '04', title: 'Medical equipment & supplies', detail: 'Equipment and supplies for healthcare environments.' },
-  { no: '05', title: 'Furniture & office equipment', detail: 'Furniture and equipment for productive workspaces.' },
-  { no: '06', title: 'General procurement', detail: 'Procurement support across a range of business needs.' }
+  { no: '01', title: 'Construction', detail: 'Construction services and project-related solutions.', image: null, label: 'PROJECT DELIVERY' },
+  { no: '02', title: 'ICT equipment', detail: 'Technology equipment and ICT supply solutions.', image: '/images/3bf1706856a26bda0573369906c514fb.jpg', extra: '/images/745e40762631a2d22efb8c6d71563e2c.jpg', label: 'TECHNOLOGY & INFRASTRUCTURE' },
+  { no: '03', title: 'Stationery & consumables', detail: 'Workplace essentials and recurring business supplies.', image: '/images/dfd53bdda1251952a50ef8f57334d27e.jpg', extra: '/images/e0a3ed5bde2bcf070ce76bdd6c440166.jpg', label: 'WORKPLACE ESSENTIALS' },
+  { no: '04', title: 'Medical equipment & supplies', detail: 'Equipment and supplies for healthcare environments.', image: '/images/0719eb8206e952a930e01a7a7881e7b7.jpg', extra: '/images/ecc2c883edb1a408c787063cf545d0d8.jpg', label: 'HEALTHCARE EQUIPMENT' },
+  { no: '05', title: 'Furniture & office equipment', detail: 'Furniture and equipment for productive workspaces.', image: '/images/7dbdfdf2cfcef9e0915fe3bcdd9ed195.jpg', extra: '/images/c5d7af0f3dd3e18d2f2a98261a7a316c.jpg', label: 'WORKSPACE SOLUTIONS' },
+  { no: '06', title: 'General procurement', detail: 'Procurement support across a range of business needs.', image: null, label: 'SUPPLY & PROCUREMENT' }
 ];
 
 function Brand({ light = false }: { light?: boolean }) {
@@ -85,11 +85,11 @@ function App() {
         <div className="business-heading"><h2>Distinct businesses.<br/><em>Shared ambition.</em></h2><p>Two focused businesses working under the HOSOM GROUP identity, each with its own area of expertise.</p></div>
         <div className="business-cards">
           <article className="business-card global-card">
-            <div className="business-image global-image"><span>HGP / 01</span><div className="image-shape"></div></div>
+            <div className="business-image global-image"><img src="/images/3bf1706856a26bda0573369906c514fb.jpg" alt="ICT server racks"/><span>HGP / 01</span></div>
             <div className="business-card-copy"><p className="eyebrow">PARENT COMPANY</p><h3>HOSOM Global<br/>Prime Ltd</h3><p>Construction, ICT equipment, medical supplies, office essentials and general procurement.</p><a href="#services" className="card-link">Explore our capabilities <span>↗</span></a></div>
           </article>
           <article className="business-card catering-card">
-            <div className="business-image catering-image"><span>HCS / 02</span><div className="image-shape"></div></div>
+            <div className="business-image catering-image"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" alt="Catering and event table setting"/><span>HCS / 02</span></div>
             <div className="business-card-copy"><p className="eyebrow">SUBSIDIARY BUSINESS</p><h3>HOSOM Catering<br/>Services</h3><p>Catering, hospitality and event management for business and personal occasions.</p><a href="#catering" className="card-link">Explore catering <span>↗</span></a></div>
           </article>
         </div>
@@ -99,7 +99,7 @@ function App() {
       <section className="services-section section-pad" id="services">
         <div className="section-kicker"><span>03 / WHAT WE DO</span><i></i><span>GLOBAL PRIME LTD</span></div>
         <div className="services-heading"><h2>Solutions across<br/><em>essential sectors.</em></h2><p>HOSOM Global Prime Ltd supports a broad range of organisational and operational needs.</p></div>
-        <div className="service-list">{services.map(item => <article className="service-row" key={item.no}><span className="service-no">{item.no}</span><h3>{item.title}</h3><p>{item.detail}</p><span className="service-arrow">↗</span></article>)}</div>
+        <div className="service-grid">{services.map(item => <article className={`service-card ${item.image ? "has-image" : "no-image"}`} key={item.no}><div className="service-card-media">{item.image ? <><img src={item.image} alt={item.title} /><span className="service-image-number">{item.no}</span>{item.extra && <img className="service-extra-image" src={item.extra} alt={`${item.title} additional example`} />}</> : <div className="service-placeholder"><span>{item.no}</span><b>{item.title}</b><small>{item.label}</small></div>}</div><div className="service-card-copy"><span className="service-no">{item.no} / {item.label}</span><h3>{item.title}</h3><p>{item.detail}</p></div></article>)}</div>
       </section>
 
       <section className="catering-section" id="catering">
