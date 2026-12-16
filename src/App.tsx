@@ -5,8 +5,8 @@ const WHATSAPP = 'https://wa.me/2348169448336?text=Hello%20HOSOM%20GROUP%2C%20I%
 const services = [
   { no: '01', title: 'Construction', detail: 'Construction services and project-related solutions.', image: null, label: 'PROJECT DELIVERY' },
   { no: '02', title: 'ICT equipment', detail: 'Technology equipment and ICT supply solutions.', image: '/images/3bf1706856a26bda0573369906c514fb.jpg', extra: '/images/745e40762631a2d22efb8c6d71563e2c.jpg', label: 'TECHNOLOGY & INFRASTRUCTURE' },
-  { no: '03', title: 'Stationery & consumables', detail: 'Workplace essentials and recurring business supplies.', image: '/images/dfd53bdda1251952a50ef8f57334d27e.jpg', extra: '/images/e0a3ed5bde2bcf070ce76bdd6c440166.jpg', label: 'WORKPLACE ESSENTIALS' },
-  { no: '04', title: 'Medical equipment & supplies', detail: 'Equipment and supplies for healthcare environments.', image: '/images/0719eb8206e952a930e01a7a7881e7b7.jpg', extra: '/images/ecc2c883edb1a408c787063cf545d0d8.jpg', label: 'HEALTHCARE EQUIPMENT' },
+  { no: '03', title: 'Stationery & consumables', detail: 'Workplace essentials and recurring business supplies.', image: '/images/dfd53bdda1251952a50ef8f57334d27e.jpg', extra: '/images/ecc2c883edb1a408c787063cf545d0d8.jpg', label: 'WORKPLACE ESSENTIALS' },
+  { no: '04', title: 'Medical equipment & supplies', detail: 'Equipment and supplies for healthcare environments.', image: '/images/0719eb8206e952a930e01a7a7881e7b7.jpg', extra: '/images/e0a3ed5bde2bcf070ce76bdd6c440166.jpg', label: 'HEALTHCARE EQUIPMENT' },
   { no: '05', title: 'Furniture & office equipment', detail: 'Furniture and equipment for productive workspaces.', image: '/images/7dbdfdf2cfcef9e0915fe3bcdd9ed195.jpg', extra: '/images/c5d7af0f3dd3e18d2f2a98261a7a316c.jpg', label: 'WORKSPACE SOLUTIONS' },
   { no: '06', title: 'General procurement', detail: 'Procurement support across a range of business needs.', image: null, label: 'SUPPLY & PROCUREMENT' }
 ];
